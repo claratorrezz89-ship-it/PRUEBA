@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BORANTY | Postres Premium Artesanales</title>
+    <meta name="description" content="Descubre los postres premium de BORANTY. Brownies, tortas, mousses y pays artesanales elaborados con ingredientes seleccionados y mucho amor. ¡Pide por WhatsApp!">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES DE DISEÑO (Paleta BORANTY) --- */
+        :root {
+            --primary: #D8C8F0;        /* Lila suave */
+            --primary-dark: #BCA6E2;   /* Lila para hovers */
+            --secondary: #F5EBDD;      /* Beige claro */
+            --bg-light: #FFFFFF;       /* Blanco */
+            --text-dark: #6B4F4F;      /* Chocolate (Texto principal y elegancia) */
+            --text-muted: #6B7280;     /* Gris suave */
+            --accent: #FFD700;         /* Dorado para estrellas de calificación */
+            --shadow: 0 10px 30px rgba(107, 79, 79, 0.05);
+            --shadow-hover: 0 15px 35px rgba(107, 79, 79, 0.12);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- RESET Y ESTILOS BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FCF9F5; /* Tono de fondo ultra suave para calidez */
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- COMPONENTES REUTILIZABLES --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        @media (max-width: 768px) {
+            .section-padding { padding: 60px 0; }
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-header span {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--text-dark);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        @media (max-width: 768px) {
+            .section-header h2 { font-size: 2rem; }
+        }
+
+        /* Botones Premium */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--text-dark);
+            color: var(--bg-light);
+            box-shadow: 0 4px 15px rgba(107, 79, 79, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(107, 79, 79, 0.3);
+            background-color: #553e3e;
+        }
+
+        .btn-secondary {
+            background-color: var(--primary);
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--text-dark);
+            background-color: transparent;
+            color: var(--text-dark);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-dark);
+            color: var(--bg-light);
+            transform: translateY(-3px);
+        }
+
+        /* --- HEADER / NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.02);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--primary-dark);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-dark);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-btn {
+            padding: 10px 24px;
+            font-size: 0.9rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none; /* Simplificado para móviles o manejado por JS si es necesario */
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .nav-container .btn {
+                display: none; /* Escondido en móvil para priorizar espacio */
+            }
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 160px 0 100px 0;
+            background: linear-gradient(135deg, var(--secondary) 0%, #FFFFFF 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.3;
+            top: -100px;
+            right: -100px;
+            z-index: 1;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 48px;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.15;
+            margin-bottom: 24px;
+            color: var(--text-dark);
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 { font-size: 2.5rem; }
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 540px;
+        }
+
+        @media (max-width: 992px) {
+            .hero-content p { margin: 0 auto 40px auto; }
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+        }
+
+        @media (max-width: 992px) {
+            .hero-actions { justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-actions { flex-direction: column; width: 100%; }
+        }
+
+        .hero-image-container {
+            position: relative;
+        }
+
+        .hero-img-wrapper {
+            border-radius: 30px 30px 30px 200px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border: 8px solid var(--bg-light);
+            height: 500px;
+        }
+
+        .hero-img-wrapper img {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Floating Badge UX */
+        .floating-badge {
+            position: absolute;
+            bottom: 30px;
+            left: -20px;
+            background-color: var(--bg-light);
+            padding: 16px 24px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .floating-badge i {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .floating-badge p {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* --- SECCIÓN DE BENEFICIOS --- */
+        .benefits {
+            background-color: var(--bg-light);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 992px) {
+            .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 576px) {
+            .benefits-grid { grid-template-columns: 1fr; }
+        }
+
+        .benefit-card {
+            background-color: var(--secondary);
+            padding: 40px 30px;
+            border-radius: 24px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            background-color: var(--primary);
+        }
+
+        .benefit-icon-box {
+            width: 70px;
+            height: 70px;
+            background-color: var(--bg-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px auto;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+        }
+
+        /* --- CATÁLOGO DE PRODUCTOS --- */
+        .catalog {
+            background-color: #FCF9F5;
+        }
+
+        /* Tabs de categorías UX */
+        .catalog-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: 1px solid rgba(107, 79, 79, 0.15);
+            background-color: var(--bg-light);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--text-dark);
+            color: var(--bg-light);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        @media (max-width: 992px) {
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .products-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Tarjeta de Producto Premium */
+        .product-card {
+            background-color: var(--bg-light);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1px solid rgba(245, 235, 221, 0.6);
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-img-box {
+            height: 260px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img-box img {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img-box img {
+            transform: scale(1.08);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background-color: rgba(255,255,255,0.9);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .product-info {
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* Sección Especial Toppings para Brownies */
+        .toppings-section {
+            background-color: var(--secondary);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 20px;
+        }
+
+        .toppings-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .toppings-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .topping-tag {
+            background-color: var(--bg-light);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-weight: 500;
+            border: 1px solid rgba(107, 79, 79, 0.05);
+        }
+
+        /* Variantes de sabores (para Tortas) */
+        .variants-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .variant-tag {
+            background-color: #F3EEF9;
+            color: var(--text-dark);
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid #F5EBDD;
+        }
+
+        .product-price {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .price-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .product-btn {
+            padding: 12px 20px;
+            font-size: 0.85rem;
+            border-radius: 50px;
+        }
+
+        /* --- SECCIÓN DESTACADA (¿POR QUÉ ELEGIRNOS?) --- */
+        .featured {
+            background-color: var(--secondary);
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (max-width: 992px) {
+            .featured-grid { grid-template-columns: 1fr; }
+        }
+
+        .featured-img-box {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 450px;
+        }
+
+        .featured-img-box img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .featured-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 24px;
+        }
+
+        .featured-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            list-style: none;
+        }
+
+        @media (max-width: 576px) {
+            .featured-list { grid-template-columns: 1fr; }
+        }
+
+        .featured-item {
+            background-color: var(--bg-light);
+            padding: 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.01);
+        }
+
+        .featured-item i {
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+            margin-top: 4px;
+        }
+
+        .featured-item p {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* --- TESTIMONIOS --- */
+        .testimonials {
+            background-color: var(--bg-light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        @media (max-width: 992px) {
+            .testimonials-grid { grid-template-columns: 1fr; }
+        }
+
+        .testimonial-card {
+            background-color: #FCF9F5;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(216, 200, 240, 0.3);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '“';
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--primary);
+            line-height: 1;
+            opacity: 0.5;
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 24px;
+            font-size: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        /* --- GALERÍA VISUAL (INSTAGRAMMABLE) --- */
+        .gallery {
+            padding-bottom: 100px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 992px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 280px;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(107, 79, 79, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-overlay i {
+            color: var(--bg-light);
+            font-size: 2rem;
+            transform: scale(0.8);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover .gallery-overlay i {
+            transform: scale(1);
+        }
+
+        /* --- CTA FINAL --- */
+        .cta-final {
+            background: linear-gradient(135deg, var(--text-dark) 0%, #4A3535 100%);
+            color: var(--bg-light);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-final::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            bottom: -50px;
+            left: -50px;
+        }
+
+        .cta-final-content h2 {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 576px) {
+            .cta-final-content h2 { font-size: 2.2rem; }
+        }
+
+        .cta-final-content p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-final .btn-whatsapp-large {
+            background-color: #25D366;
+            color: white;
+            font-size: 1.1rem;
+            padding: 20px 45px;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+        }
+
+        .cta-final .btn-whatsapp-large:hover {
+            background-color: #20ba59;
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #2C1E1E;
+            color: rgba(255, 255, 255, 0.7);
+            padding: 60px 0 30px 0;
+            font-size: 0.95rem;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--bg-light);
+            letter-spacing: 2px;
+        }
+
+        .footer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-info a {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .footer-info a:hover {
+            color: var(--bg-light);
+        }
+
+        .footer-separator {
+            width: 100%;
+            height: 1px;
+            background-color: rgba(255,255,255,0.1);
+            margin: 20px 0;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        /* --- BOTÓN FLOTANTE WHATSAPP UX --- */
+        .whatsapp-floating {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .whatsapp-floating:hover {
+            transform: scale(1.1) rotate(10deg);
+            background-color: #20ba59;
+        }
+
+        @media (max-width: 576px) {
+            .whatsapp-floating {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">BORANTY<span>.</span></a>
+            <ul class="nav-menu">
+                <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li><a href="#beneficios" class="nav-link">Nosotros</a></li>
+                <li><a href="#catalogo" class="nav-link">Catálogo</a></li>
+                <li><a href="#testimonios" class="nav-link">Opiniones</a></li>
+            </ul>
+            <a href="https://wa.me/59169259874" target="_blank" class="btn btn-primary nav-btn">
+                <i class="fab fa-whatsapp"></i> Pedir Ahora
+            </a>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Los postres que convierten cualquier momento en algo especial</h1>
+                <p>Brownies, tortas, mousses, galletas y pays elaborados con ingredientes seleccionados de calidad premium y muchísimo amor artesanal.</p>
+                <div class="hero-actions">
+                    <a href="https://wa.me/59169259874" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-whatsapp"></i> Ordenar por WhatsApp
+                    </a>
+                    <a href="#catalogo" class="btn btn-secondary">Ver Catálogo</a>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <div class="hero-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="Tortas y postres premium BORANTY">
+                </div>
+                <div class="floating-badge">
+                    <i class="fas fa-heart"></i>
+                    <div>
+                        <p>100% Artesanal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="beneficios" class="benefits section-padding">
+        <div class="container">
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon-box"><i class="fas fa-birthday-cake"></i></div>
+                    <h3>Elaboración artesanal</h3>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon-box"><i class="fas fa-cookie-bite"></i></div>
+                    <h3>Ingredientes de calidad</h3>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon-box"><i class="fas fa-shipping-fast"></i></div>
+                    <h3>Atención rápida</h3>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon-box"><i class="fas fa-heart"></i></div>
+                    <h3>Sabor que enamora</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalogo" class="catalog section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span>Menú Premium</span>
+                <h2>Explora Nuestras Delicias</h2>
+            </div>
+
+            <div class="catalog-tabs">
+                <button class="tab-btn active" onclick="filterCatalog('all')">Todo el Menú</button>
+                <button class="tab-btn" onclick="filterCatalog('brownies')">Brownies</button>
+                <button class="tab-btn" onclick="filterCatalog('tortas')">Tortas</button>
+                <button class="tab-btn" onclick="filterCatalog('mousses')">Mousses y Tartas</button>
+                <button class="tab-btn" onclick="filterCatalog('pays')">Pays</button>
+            </div>
+
+            <div class="products-grid">
+
+                <div class="product-card" data-category="brownies">
+                    <div class="product-img-box">
+                        <span class="product-badge">El Favorito</span>
+                        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=500&q=80" alt="Brownie Base">
+                    </div>
+                    <div class="product-info">
+                        <h3>Brownie Base</h3>
+                        <p class="product-desc">Brownie húmedo, intenso sabor a chocolate y textura perfectamente equilibrada.</p>
+                        <div class="toppings-section">
+                            <span class="toppings-title">Toppings Disponibles (+5 Bs c/u):</span>
+                            <div class="toppings-list">
+                                <span class="topping-tag">Leche Nido</span>
+                                <span class="topping-tag">Oreo</span>
+                                <span class="topping-tag">Dulce de Leche</span>
+                                <span class="topping-tag">Nutella</span>
+                                <span class="topping-tag">Chocolate</span>
+                            </div>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-label">Desde</span>
+                                <span class="price-value">10 Bs</span>
+                            </div>
+                            <a href="https://wa.me/59169259874?text=Hola%20Boranty,%20quiero%20pedir%20un%20Brownie%20Base" target="_blank" class="btn btn-outline product-btn">Pedir Brownie</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="tortas">
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1535141192574-5d4897c13636?auto=format&fit=crop&w=500&q=80" alt="Porciones de Torta Premium">
+                    </div>
+                    <div class="product-info">
+                        <h3>Porciones de Torta</h3>
+                        <p class="product-desc">Disfruta de una porción generosa de la más alta repostería.</p>
+                        <div class="variants-list">
+                            <span class="variant-tag">Tres Leches</span>
+                            <span class="variant-tag">Chocolate Premium</span>
+                            <span class="variant-tag">Red Velvet</span>
+                            <span class="variant-tag">Oreo Cremosa</span>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-label">Porción</span>
+                                <span class="price-value">25 Bs</span>
+                            </div>
+                            <a href="https://wa.me/59169259874?text=Hola%20Boranty,%20quiero%20pedir%20una%20Porción%20de%20Torta" target="_blank" class="btn btn-outline product-btn">Pedir Torta</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="brownies">
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=500&q=80" alt="Galletas Artesanales">
+                    </div>
+                    <div class="product-info">
+                        <h3>Galletas Artesanales</h3>
+                        <p class="product-desc">Crujientes por fuera y deliciosamente suaves por dentro. Variedad de sabores tentadores.</p>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-label">Unidad</span>
+                                <span class="price-value">7 Bs</span>
+                            </div>
+                            <a href="https://wa.me/59169259874?text=Hola%20Boranty,%20quiero%20pedir%20Galletas%20Artesanales" target="_blank" class="btn btn-outline product-btn">Pedir Galletas</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="mousses">
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1516685018646-549198525c1b?auto=format&fit=crop&w=500&q=80" alt="Tarta Carlota">
+                    </div>
+                    <div class="product-info">
+                        <h3>Tarta Carlota</h3>
+                        <p class="product-desc">El balance ideal en un postre fresco, ligero y sumamente adictivo.</p>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-label">Porción</span>
+                                <span class="price-value">10 Bs</span>
+                            </div>
+                            <a href="https://wa.me/59169259874?text=Hola%20Boranty,%20quiero%20pedir%20Tarta%20Carlota" target="_blank" class="btn btn-outline product-btn">Pedir Ahora</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="mousses">
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=500&q=80" alt="Mousse de Maracuyá">
+                    </div>
+                    <div class="product-info">
+                        <h3>Mousse de Maracuyá</h3>
+                        <p class="product-desc">Textura suave y aireada con el equilibrio perfecto entre el dulzor y el toque cítrico.</p>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-label">Precio</span>
+                                <span class="price-value">10 Bs</span>
+                            </div>
+                            <a href="https://wa.me/59169259874?text=Hola%20Boranty,%20quiero%20pedir%20Mousse%20de%20Maracuyá" target="_blank" class="btn btn-outline product-btn">Pedir Ahora</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="mousses">
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=500&q=80" alt="Mousse de Frutilla">
+                    </div>
+                    <div class="product-info">
+                        <h3>Mousse de Frutilla</h3>
+                        <p class="product-desc">Un postre ultraligero cargado con el refrescante e intenso sabor de frutillas frescas.</p>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-label">Precio</span>
+                                <span class="price-value">10 Bs</span>
+                            </div>
+                            <a href="https://wa.me/59169259874?text=Hola%20Boranty,%20quiero%20pedir%20Mousse%20de%20Frutilla" target="_blank" class="btn btn-outline product-btn">Pedir Ahora</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="pays">
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1511911063855-2bf39afa5b2e?auto=format&fit=crop&w=500&q=80" alt="Pay de Limón">
+                    </div>
+                    <div class="product-info">
+                        <h3>Pay de Limón</h3>
+                        <p class="product-desc">Refrescante, cremoso y perfectamente equilibrado con su clásica base crujiente.</p>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-label">Porción / Entero</span>
+                                <span class="price-value">25 / 80 Bs</span>
+                            </div>
+                            <a href="https://wa.me/59169259874?text=Hola%20Boranty,%20quiero%20pedir%20Pay%20de%20Limón" target="_blank" class="btn btn-outline product-btn">Pedir Pay</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="pays">
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1464305795204-6f5bdf7aff2c?auto=format&fit=crop&w=500&q=80" alt="Pay de Frutilla">
+                    </div>
+                    <div class="product-info">
+                        <h3>Pay de Frutilla</h3>
+                        <p class="product-desc">Suave, de consistencia fresca, vistosa y lleno de sabor natural de temporada.</p>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-label">Porción / Entero</span>
+                                <span class="price-value">25 / 80 Bs</span>
+                            </div>
+                            <a href="https://wa.me/59169259874?text=Hola%20Boranty,%20quiero%20pedir%20Pay%20de%20Frutilla" target="_blank" class="btn btn-outline product-btn">Pedir Pay</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="pays">
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1507226983735-a838615193b0?auto=format&fit=crop&w=500&q=80" alt="Pay de Manzana">
+                    </div>
+                    <div class="product-info">
+                        <h3>Pay de Manzana</h3>
+                        <p class="product-desc">Receta tradicional con manzanas perfectamente caramelizadas y un toque aromático de canela.</p>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-label">Porción / Entero</span>
+                                <span class="price-value">25 / 80 Bs</span>
+                            </div>
+                            <a href="https://wa.me/59169259874?text=Hola%20Boranty,%20quiero%20pedir%20Pay%20de%20Manzana" target="_blank" class="btn btn-outline product-btn">Pedir Pay</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="featured section-padding">
+        <div class="container featured-grid">
+            <div class="featured-img-box">
+                <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" alt="Por qué elegir Boranty">
+            </div>
+            <div class="featured-content">
+                <h2>¿Por qué elegir BORANTY?</h2>
+                <ul class="featured-list">
+                    <li class="featured-item">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Productos elaborados diariamente</p>
+                    </li>
+                    <li class="featured-item">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Ingredientes seleccionados</p>
+                    </li>
+                    <li class="featured-item">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Presentación impecable</p>
+                    </li>
+                    <li class="featured-item">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Recetas artesanales</p>
+                    </li>
+                    <li class="featured-item">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Excelente relación calidad-precio</p>
+                    </li>
+                    <li class="featured-item">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Atención personalizada</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonios" class="testimonials section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span>Opiniones</span>
+                <h2>Clientes Felices</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Los brownies con Nutella son simplemente espectaculares."</p>
+                    <span class="testimonial-author">— Camil A.</span>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Las tortas tienen una presentación hermosa y un sabor increíble."</p>
+                    <span class="testimonial-author">— Valeria T.</span>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"El pay de limón es el mejor que he probado."</p>
+                    <span class="testimonial-author">— Mariana R.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span>@Boranty</span>
+                <h2>Momentos Dulces</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551446591-142875a901a1?auto=format&fit=crop&w=400&q=80" alt="Galletas de Chocolate">
+                    <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=400&q=80" alt="Torta de Frutilla">
+                    <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?auto=format&fit=crop&w=400&q=80" alt="Mousse Cremoso">
+                    <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=400&q=80" alt="Brownie premium toppings">
+                    <div class="gallery-overlay"><i class="fab fa-instagram"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-final section-padding">
+        <div class="container cta-final-content">
+            <h2>¿Listo para darte un gusto?</h2>
+            <p>Haz tu pedido ahora y disfruta los postres favoritos de BORANTY directamente en tu hogar o evento especial.</p>
+            <a href="https://wa.me/59169259874" target="_blank" class="btn btn-whatsapp-large">
+                <i class="fab fa-whatsapp"></i> PEDIR POR WHATSAPP
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <span class="footer-logo">BORANTY</span>
+            <div class="footer-info">
+                <p>💜 Postres artesanales hechos con amor</p>
+                <a href="https://wa.me/59169259874" target="_blank"><i class="fab fa-whatsapp"></i> +591 69259874</a>
+            </div>
+            <div class="footer-separator"></div>
+            <p class="copyright">&copy; 2026 BORANTY. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/59169259874" class="whatsapp-floating" target="_blank" aria-label="Pedir por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        function filterCatalog(category) {
+            // Cambiar clase activa en los botones
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filtrar las tarjetas correspondientes
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                    // Pequeña animación de entrada suave
+                    card.style.opacity = '0';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transition = 'opacity 0.4s ease';
+                    }, 50);
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
